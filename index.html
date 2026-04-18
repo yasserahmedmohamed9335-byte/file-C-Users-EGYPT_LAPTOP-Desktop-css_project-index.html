@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #222;
+        }
+
+        /* إخفاء checkbox */
+        #toggle {
+            display: none;
+        }
+
+        /* الزرار */
+        .circle-btn {
+            width: 70px;
+            height: 70px;
+            background: #00c896;
+            border-radius: 50%;
+            position: relative;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+        /* الخطين */
+        .circle-btn::before,
+        .circle-btn::after {
+            content: "";
+            position: absolute;
+            background: white;
+            top: 50%;
+            left: 50%;
+            transition: 0.4s;
+        }
+
+        /* الخط الأفقي */
+        .circle-btn::before {
+            width: 35px;
+            height: 4px;
+            transform: translate(-50%, -50%);
+        }
+
+        /* الخط الرأسي */
+        .circle-btn::after {
+            width: 4px;
+            height: 35px;
+            transform: translate(-50%, -50%);
+        }
+
+        /* لما يتضغط */
+        #toggle:checked+.circle-btn {
+            transform: rotate(180deg);
+            background: #ff5e5e;
+        }
+
+        /* يتحول لـ X */
+        #toggle:checked+.circle-btn::before {
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
+
+        #toggle:checked+.circle-btn::after {
+            transform: translate(-50%, -50%) rotate(-45deg);
+        }
+        }
+    </style>
+
+</head>
+
+<body>
+    <input type="checkbox" id="toggle">
+
+    <label for="toggle" class="circle-btn"></label>
+
+</body>
+
+</html>
